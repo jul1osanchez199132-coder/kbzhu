@@ -288,41 +288,7 @@ button,.icon{min-width:44px}
     </div>
   </div>
 
-  <dialog id="addSheet" aria-labelledby="addTitle">
-    <div class="row sheet-heading"><h2 id="addTitle">Добавить еду</h2><button id="closeSheet" aria-label="Закрыть">✕</button></div>
-    <details id="barcodePanel"><summary>Штрихкод</summary>
-    <div class="row" style="margin-bottom:10px">
-      <button type="button" id="btnScan" class="primary sm">📷 Сканировать штрих-код</button>
-      <input id="bcInput" inputmode="numeric" placeholder="или введите номер штрих-кода" style="max-width:250px" aria-label="Номер штрих-кода" maxlength="14" autocomplete="off">
-      <button type="button" id="bcFind" class="sm">Найти</button>
-    </div>
-    </details><div class="hint" id="bcMsg" role="status" style="margin-bottom:10px"></div>
-    <div class="chips" id="chips" aria-label="Быстрый выбор: избранные и частые продукты"></div>
-    <form class="form" id="addForm" autocomplete="off">
-      <div class="f-name sugg"><label for="fName">Продукт (поиск по базе)</label>
-        <input id="fName" placeholder="Начните вводить название" required maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggList" aria-autocomplete="list">
-        <ul id="suggList" role="listbox" hidden></ul></div>
-      <div><label for="fAmount">Количество</label><input id="fAmount" type="text" min="0.1" max="10000" step="any" inputmode="decimal" value="100" required></div>
-      <div><label for="fUnit">Единица</label><select id="fUnit"><option value="1">г</option></select></div>
-      <div><label for="fMeal">Приём пищи</label>
-        <select id="fMeal"><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select></div>
-      <div class="quick-grams" id="grams">
-        <button type="button">100 г</button><button type="button">150 г</button>
-        <button type="button">200 г</button><button type="button">250 г</button>
-      </div>
-      <output id="portion"></output>
-      <details id="editMacros" open><summary>КБЖУ на 100 г</summary>
-      <div class="macro">
-        <div><label for="fK">Ккал / 100 г</label><input id="fK" type="text" min="0" step="any" inputmode="decimal" required>
-          <label class="chk" for="fAuto"><input type="checkbox" id="fAuto" checked> считать по Б/Ж/У</label></div>
-        <div><label for="fP">Белки / 100 г</label><input id="fP" type="text" min="0" step="any" inputmode="decimal" required></div>
-        <div><label for="fF">Жиры / 100 г</label><input id="fF" type="text" min="0" step="any" inputmode="decimal" required></div>
-        <div><label for="fC">Углеводы / 100 г</label><input id="fC" type="text" min="0" step="any" inputmode="decimal" required></div>
-      </div>
-      </details><div class="actions"><button class="primary" type="submit">Добавить</button>
-        <span class="hint" id="addHint">Продукт из базы подставит значения сам. Новый продукт сохранится в базу.</span></div>
-    </form>
-  </dialog>
+
 
 </section>
 
@@ -476,6 +442,42 @@ button,.icon{min-width:44px}
 </div>
 
 <div id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastBtn" class="sm" hidden></button></div>
+
+  <dialog id="addSheet" aria-labelledby="addTitle">
+    <div class="row sheet-heading"><h2 id="addTitle">Добавить еду</h2><button id="closeSheet" aria-label="Закрыть">✕</button></div>
+    <details id="barcodePanel"><summary>Штрихкод</summary>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" id="btnScan" class="primary sm">📷 Сканировать штрих-код</button>
+      <input id="bcInput" inputmode="numeric" placeholder="или введите номер штрих-кода" style="max-width:250px" aria-label="Номер штрих-кода" maxlength="14" autocomplete="off">
+      <button type="button" id="bcFind" class="sm">Найти</button>
+    </div>
+    </details><div class="hint" id="bcMsg" role="status" style="margin-bottom:10px"></div>
+    <div class="chips" id="chips" aria-label="Быстрый выбор: избранные и частые продукты"></div>
+    <form class="form" id="addForm" autocomplete="off">
+      <div class="f-name sugg"><label for="fName">Продукт (поиск по базе)</label>
+        <input id="fName" placeholder="Начните вводить название" required maxlength="80" role="combobox" aria-expanded="false" aria-controls="suggList" aria-autocomplete="list">
+        <ul id="suggList" role="listbox" hidden></ul></div>
+      <div><label for="fAmount">Количество</label><input id="fAmount" type="text" min="0.1" max="10000" step="any" inputmode="decimal" value="100" required></div>
+      <div><label for="fUnit">Единица</label><select id="fUnit"><option value="1">г</option></select></div>
+      <div><label for="fMeal">Приём пищи</label>
+        <select id="fMeal"><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select></div>
+      <div class="quick-grams" id="grams">
+        <button type="button">100 г</button><button type="button">150 г</button>
+        <button type="button">200 г</button><button type="button">250 г</button>
+      </div>
+      <output id="portion"></output>
+      <details id="editMacros" open><summary>КБЖУ на 100 г</summary>
+      <div class="macro">
+        <div><label for="fK">Ккал / 100 г</label><input id="fK" type="text" min="0" step="any" inputmode="decimal" required>
+          <label class="chk" for="fAuto"><input type="checkbox" id="fAuto" checked> считать по Б/Ж/У</label></div>
+        <div><label for="fP">Белки / 100 г</label><input id="fP" type="text" min="0" step="any" inputmode="decimal" required></div>
+        <div><label for="fF">Жиры / 100 г</label><input id="fF" type="text" min="0" step="any" inputmode="decimal" required></div>
+        <div><label for="fC">Углеводы / 100 г</label><input id="fC" type="text" min="0" step="any" inputmode="decimal" required></div>
+      </div>
+      </details><div class="actions"><button class="primary" type="submit">Добавить</button>
+        <span class="hint" id="addHint">Продукт из базы подставит значения сам. Новый продукт сохранится в базу.</span></div>
+    </form>
+  </dialog>
 
 <!-- Диалог сканера -->
 <dialog id="scanDlg" aria-labelledby="scTitle">
