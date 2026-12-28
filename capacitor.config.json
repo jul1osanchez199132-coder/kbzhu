@@ -1,0 +1,6 @@
+{
+  "appId": "com.kbzhu.family",
+  "appName": "КБЖУ",
+  "webDir": "dist",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" }
+}
