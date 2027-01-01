@@ -1,0 +1,139 @@
+@font-face {
+  font-family: Manrope;
+  src: url("icons/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root[data-theme=light] {
+  --bg:#f4f4fa; --surface:white; --surface2:#f0edff; --border:#dedeea;
+  --text:#212039; --muted:#64657b; --accent:#6141da; --on-accent:white;
+  --input:#fcfcff; --water:#3277ce; --prot:#147f75; --fat:#ab6600; --carb:#7044d7;
+}
+:root[data-theme=dark] {
+  --bg:#141423; --surface:#212136; --surface2:#333050; --border:#3b3a54;
+  --text:#fafaff; --muted:#c0bfd3; --accent:#b9a7ff; --on-accent:#201744;
+  --input:#18182b; --water:#86c5ff; --prot:#63e4ca; --fat:#ffc37c; --carb:#b7a3ff;
+  --danger:#ff958d;
+}
+body {font-family:Manrope,system-ui,sans-serif;font-weight:500}
+b,h2,h3 {font-weight:750}
+button {touch-action:manipulation;font-weight:650}
+button:active {filter:brightness(.9)}
+button:focus-visible,summary:focus-visible,.date-label:focus-within {outline:2px solid var(--accent)}
+.wrap {padding:0 16px calc(100px + env(safe-area-inset-bottom));max-width:900px}
+header,.date-label,#calendar,#tabs,.meal-title,.meal-line,.meal-info,#quickScan,#waterToggle,
+#profileMenu button,.hydration,.energy {
+  display:flex;
+  align-items:center;
+}
+header {min-height:62px;gap:6px}
+.date-label {position:relative;gap:7px;min-height:44px;font-size:1.13em;font-weight:800;margin-right:auto}
+.date-label input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.date-label input::-webkit-calendar-picker-indicator {position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#accountName {max-width:28%;border:0;border-radius:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent);padding:4px 11px}
+#profile,#profileMenu form button {display:grid;place-items:center;background:none;border:0;padding:0}
+#profileMenu {max-width:380px}
+#profileMenu>button {gap:12px;width:100%;margin-top:10px;min-height:50px}
+.status {margin-bottom:8px;width:fit-content}
+.status.ok,.status:not(.err):not(.ok) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0}
+#calendar {margin:0 -10px 12px}
+#calendar button,#tabs button[data-tab],.meal-info,#waterToggle,#quickScan {
+  min-width:0;background:transparent;border:0;padding:0
+}
+#calendar>button {flex:0 0 30px;display:grid;place-items:center}
+#week {flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+#week button {font-size:.8em;color:var(--muted);height:54px}
+#week b {display:block;font-size:1.26em;color:var(--text);margin-top:1px}
+#week [aria-current=date] b {color:var(--accent)}
+#week button[aria-pressed=true] {background:var(--accent);color:var(--on-accent);border-radius:16px}
+#week [aria-pressed=true] b {color:inherit}
+#today {display:block;margin:0 auto 10px;color:var(--accent);font-size:.86em}
+#tabs {
+  position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-evenly;
+  padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:var(--surface);
+  border-top:1px solid var(--border)
+}
+#tabs button[data-tab] {display:grid;justify-items:center;gap:4px;font-size:.81em;width:18%;max-width:100px;color:var(--muted)}
+#tabs button[aria-current] {color:var(--accent);font-weight:800}
+#openSheet {border-radius:50%;width:54px;height:54px;display:grid;place-items:center;box-shadow:0 5px 15px #523aba42}
+#toast {bottom:calc(87px + env(safe-area-inset-bottom))}
+#summary {
+  --prot:#63e4ca;--fat:#ffc37c;--carb:#b7a3ff;--danger:#ffac9e;
+  background:radial-gradient(ellipse at 85% -25%,#624ab6,transparent 65%),#272344;
+  color:#dad7f0;border-radius:26px;padding:12px 18px 16px;font-size:.9em;
+}
+.energy {justify-content:space-evenly;gap:14px}
+.ring {width:min(44%,138px);position:relative;flex-shrink:0;color:#b29cff}
+.ring.over {color:var(--danger)}
+.ring>svg {display:block;width:100%;fill:none;stroke-width:10}
+.ring>div {position:absolute;inset:0;display:grid;justify-items:center;align-content:center;font-size:clamp(10px,3vw,12px);color:#e6e3fc}
+.ring>div svg {color:#bdaeff}
+.energy strong {display:block;font-size:clamp(25px,8.7vw,36px);font-weight:800;letter-spacing:-.04em;color:white;line-height:1.22}
+.ring.over strong {color:var(--danger)}
+.energy strong.long {font-size:clamp(18px,5.6vw,24px)}
+.consumed {min-width:0;overflow-wrap:anywhere}
+.nutrients {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:11px}
+.nutrient {font-size:.94em;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.nutrient b {font-size:1.25em;color:white}
+.nutrient b.over {color:var(--danger)}
+.nutrient>div:first-child {margin:3px 0 6px}
+.bar {height:6px;background:var(--border);display:block}
+.nutrient .bar {background:#494568;margin:auto 0 0}
+.bar i {transition:width .2s ease-out}
+.hydration,#meals {background:var(--surface);border-radius:20px}
+.hydration {margin:10px 0 4px;gap:6px;flex-wrap:wrap;padding:8px 12px}
+#waterToggle {flex:1;gap:7px;text-align:left;color:var(--muted);font-size:.83em;font-weight:500}
+#waterToggle>span {flex:1}
+#waterToggle b {color:var(--text);margin-right:3px}
+#waterBar {background:var(--water)}
+.hydration>button[data-water] {color:var(--water);background:var(--bg);border:0;padding:6px 10px;font-size:.88em}
+#waterOptions {width:100%;padding:6px 0}
+.water button {flex:1;padding:4px}
+#waterHint {margin-top:8px}
+.meal-title {justify-content:space-between;margin:5px 2px}
+.meal-title h2 {margin:0;font-size:1.3em;letter-spacing:-.03em}
+#quickScan {color:var(--accent);gap:6px;font-size:.95em}
+#meals {padding:0 12px;margin-bottom:12px}
+.meal+.meal {border-top:1px solid var(--border)}
+.meal-info {flex:1;gap:10px;text-align:left;min-height:68px;overflow:hidden}
+.meal-info>span:first-of-type {min-width:0;flex:1}
+.meal-info b {font-size:1.05em}
+.meal-info small {color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.meal-energy {font-size:.87em;color:var(--muted);max-width:40%;overflow-wrap:anywhere;text-align:right}
+.meal-energy b {color:var(--text)}
+.add-meal {border:none;background:none;display:grid;place-items:center;color:var(--accent);padding:0;margin-left:4px}
+.add-meal svg {background:var(--surface2);border-radius:50%;padding:7px;width:34px;height:34px}
+.meal-items {padding-bottom:14px}
+.meal-info[aria-expanded=true] span:first-of-type {color:var(--accent)}
+#tab-diary details summary,.import summary {min-height:44px;display:list-item;padding:10px 0;margin:0}
+#tab-diary>.card {border:0;padding:5px 15px}
+#tab-diary .g3 {grid-template-columns:1fr}
+.import {margin-top:8px}
+#chips:empty,#bcMsg:empty {display:none}
+#addSheet {scroll-padding:12px}
+#addForm .actions {position:static}
+.chips {flex-wrap:nowrap;overflow:auto}
+.chips button {flex-shrink:0;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:721px){
+  #tab-diary,header,#calendar {max-width:600px;margin-inline:auto}
+  #tab-diary {margin:auto}
+}
+@media(max-width:365px){
+  .wrap {padding-inline:10px}
+  .date-label {font-size:.98em;gap:4px}
+  #calendar>button {flex-basis:26px}
+  #summary {padding-inline:12px}
+  .nutrients {gap:7px;font-size:.94em}
+  #waterToggle img,.meal-info img {width:32px}
+  .hydration,#meals {padding-inline:8px}
+  .meal-info {gap:5px}
+  #waterToggle {gap:3px}
+  #tabs button[data-tab] {font-size:.74em}
+}
+@media(max-width:340px){
+  .ring>div svg,.date-label>svg:last-of-type {display:none}
+  .meal-title h2 {font-size:1.12em}
+  #week button {height:50px}
+  #waterToggle>svg {display:none}
+}

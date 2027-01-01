@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>КБЖУ — дневник питания</title>
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#f4f4fa">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -28,11 +28,9 @@ html{color-scheme:dark}
 html[data-theme=light]{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:16px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 h1{font-size:1.25em;margin:0}
 h2{font-size:1.07em;margin:0 0 10px}
 h3{margin:0}
-.datebar{display:flex;align-items:center;gap:8px}
 button,.btn{font:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--muted)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--prot);outline-offset:1px}
@@ -50,10 +48,6 @@ label{display:block;font-size:.8em;color:var(--muted);margin-bottom:3px}
 .status{font-size:.8em;color:var(--muted);padding:4px 10px;border:1px solid var(--border);border-radius:99px}
 .status.err{color:var(--danger);border-color:var(--danger)}
 .status.ok{color:var(--accent)}
-nav{display:flex;gap:6px;margin-bottom:14px}
-nav button{border-radius:999px;white-space:nowrap}
-nav button .ic{margin-right:4px}
-nav button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:14px}
 .grid{display:grid;gap:12px}
 .g4{grid-template-columns:repeat(4,1fr)}
@@ -70,15 +64,9 @@ nav button[aria-selected=true]{background:var(--accent);border-color:var(--accen
 .sugg small{color:var(--muted)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .chips button{border-radius:99px;padding:5px 11px;font-size:.88em}
-.stat{background:var(--surface2);border-radius:10px;padding:10px}
-.stat .name{font-size:.8em;color:var(--muted)}
-.stat .val{font-size:1.3em;font-weight:700}
-.stat .sub{font-size:.8em;color:var(--muted)}
 .bar{height:8px;border-radius:99px;background:var(--input);margin:6px 0 4px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px}
 .over{color:var(--danger)}
-.meal-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.meal-h small{color:var(--muted);font-weight:400}
 .meal-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .meal-tools select{width:auto;padding:4px 8px;font-size:.85em}
 table{width:100%;border-collapse:collapse;font-size:.93em;margin-top:8px}
@@ -124,10 +112,6 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:8px}
   .form>.f-name{grid-column:1/-1}
   .form .macro{grid-template-columns:1fr 1fr}
   .charts,.g2,.dlg-grid{grid-template-columns:1fr}
-  nav{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
-  nav button{flex:1;border:0;border-radius:10px;background:transparent;padding:6px 2px;font-size:.72em;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-  nav button .ic{margin:0;font-size:1.5em}
-  nav button[aria-selected=true]{background:var(--surface2);color:var(--accent);border:0}
   #toast{bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -138,18 +122,8 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 :root{--r:16px}
 button,input,select,.btn,.icon,.sm{min-height:44px;border-radius:12px}
 button,.icon{min-width:44px}
-#accountName{margin-left:auto;color:var(--accent);max-width:50%;overflow:hidden;text-overflow:ellipsis}
-#shares summary,.meal-more summary,#barcodePanel summary,#editMacros summary{font-size:.87em;color:var(--muted);margin:0;padding:8px 0}
 #barcodePanel summary,#editMacros summary{padding:12px 0}
-#meals .empty{display:none}
-.meal-h{font-size:1.04em}
-.meal-h small{margin-left:auto;font-size:.81em}
-.add-meal{order:1;font-size:1.4em;background:transparent;color:var(--accent);border:none;padding:0}
-.quick-add,.quick-grams{display:flex;gap:8px}
-.quick-add{margin-bottom:14px}
-.quick-add button{min-height:48px}
-.quick-add .primary{flex:1}
-#quickScan{color:var(--accent)}
+.quick-grams{display:flex;gap:8px}
 #addSheet{max-width:560px}
 .sheet-heading{justify-content:space-between}
 .sheet-heading h2{margin:0}
@@ -159,7 +133,7 @@ button,.icon{min-width:44px}
 .form .macro{grid-template-columns:1fr 1fr}
 .quick-grams button{flex:1;padding:4px;font-size:.9em}
 #portion{background:var(--surface2);border-radius:14px;white-space:pre-line;line-height:1.7;padding:12px;font-weight:600}
-#addForm .actions{position:sticky;bottom:0;background:var(--surface);padding:6px 0}
+#addForm .actions{padding:6px 0}
 #addForm .actions button{width:100%;height:48px}
 #addHint{font-size:.8em}
 #toast{width:max-content}
@@ -172,40 +146,8 @@ button,.icon{min-width:44px}
 #familyActions button{flex:auto}
 #familyStatus{overflow-wrap:anywhere}
 #familyDiary h3{margin-top:16px}
-#meals .card:has(.empty) small{display:none}
-#meals .card:has(.empty) .meal-h{grid-template-rows:auto}
-#meals .empty{padding:0}
-#meals .card:has(.empty) .meal-more:not([open]) summary{padding:0 0 5px}
-#tab-diary .top{grid-template-columns:1fr auto}
 #backupBanner{font-size:.92em}
 @media (max-width:720px){
-  header{gap:6px;margin-bottom:10px}
-  header>.row,.datebar{width:100%;gap:4px}
-  .datebar input{flex:1;text-align:center;padding:6px 2px}
-  .datebar button{padding:6px}
-  #saveStatus{position:absolute;left:90px;top:21px;font-size:11px;padding:4px 6px}
-  #accountName{max-width:35%;white-space:nowrap}
-  nav button{min-width:0;font-size:clamp(9px,2.7vw,12px);padding:4px 0}
-  nav button .ic{font:22px/1.1 system-ui}
-  .top{display:block;padding:12px 14px 5px}
-  #summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  #summary .stat{background:none;padding:0}
-  #summary .stat:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center}
-  #summary .stat:first-child .name{display:none}
-  #summary .stat:first-child .val{font-size:1.72em}
-  #summary .stat:first-child .sub{grid-area:1/2;font-size:.85em;color:var(--accent);max-width:110px;text-align:right}
-  #summary .stat:first-child .sub.over{color:var(--danger)}
-  #summary .stat:first-child .bar{grid-column:1/-1}
-  #summary .stat:not(:first-child) .val{font-size:.95em}
-  #summary .stat:not(:first-child) .val small{font-size:.8em!important}
-  #summary .stat:not(:first-child) .sub{display:none}
-  .bar{height:6px}
-  #meals .card{padding:7px 12px;margin-bottom:10px}
-  .meal-h{gap:4px;display:grid;grid-template-columns:1fr 44px}
-  .meal-h small{grid-column:1/2;grid-row:2;margin:-8px 0 0}
-  .add-meal{grid-row:1/3;grid-column:2}
-  .meal-h:only-child{min-height:44px}
-  .meal-more summary{font-weight:400;font-size:.81em}
   .meal-tools select{max-width:100%}
   #meals table,#meals tbody,#tab-products table:has(#prodBody),#prodBody{display:block}
   #meals thead,#tab-products table:has(#prodBody) thead{display:none}
@@ -222,67 +164,78 @@ button,.icon{min-width:44px}
   td input.qty{width:65px}
   #addSheet{margin:auto auto 0;width:100%;max-height:94dvh;border-radius:22px 22px 0 0;padding:15px 16px max(16px,env(safe-area-inset-bottom))}
   #addSheet .sugg ul{max-height:30dvh}
-  #addForm .actions{bottom:-16px;padding:8px 0 14px}
+  #addForm .actions{padding:8px 0 14px}
   #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 </style>
+<link rel="stylesheet" href="diary.css">
 <!-- FAMILY_BUNDLE -->
 </head>
 <body>
 <noscript><div style="padding:20px;font:16px system-ui;color:#fff;background:#b62324">Для работы приложения нужен JavaScript. Если файл открыт во встроенном просмотрщике (мессенджер, облако), откройте его в браузере: Chrome, Safari, Firefox.</div></noscript>
 <div class="wrap">
 <header>
-  <h1>КБЖУ</h1><button id="accountName" hidden>Войти</button>
-  <div class="row">
-    <span class="status" id="saveStatus" role="status">загрузка…</span>
-    <div class="datebar">
-      <button id="prevDay" aria-label="Предыдущий день">‹</button>
-      <input type="date" id="date" aria-label="Дата дневника">
-      <button id="nextDay" aria-label="Следующий день">›</button>
-      <button id="today">Сегодня</button>
-    </div>
+  <div class="date-label">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v3m8-3v3"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></g></svg><span id="dateText"></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+    <input type="date" id="date" aria-label="Дата дневника">
   </div>
+  <button id="accountName" hidden>Войти</button>
+  <button id="profile" aria-label="Профиль и настройки" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></svg></button>
 </header>
+<div id="saveStatus" role="status" class="status">загрузка…</div>
+<div id="calendar">
+  <button id="prevDay" aria-label="Предыдущая неделя"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></svg></button>
+  <div id="week" role="group" aria-label="Дни недели"></div>
+  <button id="nextDay" aria-label="Следующая неделя"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></button>
+</div>
+<button id="today" hidden>Вернуться к сегодняшнему дню</button>
+
+<dialog id="profileMenu" aria-labelledby="profileTitle">
+  <form method="dialog" class="row sheet-heading"><h2 id="profileTitle">Профиль</h2><button aria-label="Закрыть"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button></form>
+  <button id="tb-norms" data-tab="norms"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg>Нормы</button>
+  <button id="tb-data" data-tab="data"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 17H5M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></g></svg>Данные и настройки</button>
+  <button id="themeToggle"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span></span></button>
+</dialog>
 
 <div class="banner" id="backupBanner" hidden role="status">
   <span id="backupText"></span>
   <span class="row"><button class="primary sm" id="bnBackup">💾 Сохранить копию</button><button class="sm" id="bnSnooze">Напомнить завтра</button></span>
 </div>
 
-<nav role="tablist" aria-label="Разделы" id="tabs">
-  <button role="tab" data-tab="diary" id="tb-diary" aria-controls="tab-diary" aria-selected="true"><span class="ic" aria-hidden="true">▤</span>Дневник</button>
-  <button role="tab" data-tab="products" id="tb-products" aria-controls="tab-products" aria-selected="false" tabindex="-1"><span class="ic" aria-hidden="true">☆</span>База</button>
-  <button role="tab" data-tab="stats" id="tb-stats" aria-controls="tab-stats" aria-selected="false" tabindex="-1"><span class="ic" aria-hidden="true">▥</span>Итоги</button>
-  <button role="tab" data-tab="norms" id="tb-norms" aria-controls="tab-norms" aria-selected="false" tabindex="-1"><span class="ic" aria-hidden="true">◎</span>Нормы</button>
-  <button role="tab" data-tab="family" id="tb-family" aria-controls="tab-family" aria-selected="false" tabindex="-1" hidden><span class="ic" aria-hidden="true">♡</span>Семья</button>
-  <button role="tab" data-tab="data" id="tb-data" aria-controls="tab-data" aria-selected="false" tabindex="-1"><span class="ic" aria-hidden="true">⚙</span>Данные</button>
+<nav aria-label="Разделы" id="tabs">
+  <button data-tab="diary" id="tb-diary" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>Дневник</button>
+  <button data-tab="products" id="tb-products"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 16a1 1 0 0 0-7-7q-4 4-5.987 12.385a.5.5 0 0 0 .602.602Q11 20 15 16l-3-3"/><path d="M15 9q4 4 7 0q-3-4-7 0q4-4 0-7q-4 3 0 7m-7 6l-2.58-2.58"/></g></svg>База</button>
+  <button id="openSheet" class="primary" aria-label="Добавить еду"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></svg></button>
+  <button data-tab="stats" id="tb-stats"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 21v-6m7 6V3m7 18V9"/></svg>Итоги</button>
+  <button data-tab="family" id="tb-family" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1m20-6v-1a3 3 0 0 0-3-3h-4"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="11" r="3"/></g></svg>Семья</button>
 </nav>
 
-<!-- ДНЕВНИК -->
-<section id="tab-diary" role="tabpanel" aria-labelledby="tb-diary">
-  <div class="card top">
-    <div class="grid g4" id="summary"></div>
-    <details id="shares"><summary>Доли калорий</summary><div class="donut" id="donut"></div></details>
+<section id="tab-diary" aria-labelledby="tb-diary">
+  <div id="summary" aria-label="Дневная норма" role="group"></div>
+  <div class="hydration">
+    <button id="waterToggle" aria-expanded="false" aria-controls="waterOptions">
+      <img src="icons/water.png" width="38" alt="">
+      <span><b>Вода</b> <span id="waterVal" aria-live="polite"></span><span id="waterTarget"></span>
+        <span class="bar"><i id="waterBar"></i></span>
+      </span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+    </button>
+    <button data-water="250">+ 250 мл</button>
+    <div id="waterOptions" hidden>
+      <div class="water">
+        <button data-water="200">+200</button><button data-water="300">+300</button><button data-water="500">+500</button>
+        <button data-water="-200">−200</button><button data-water="-250">−250</button>
+      </div>
+      <div class="hint" id="waterHint"></div>
+    </div>
   </div>
-
-  <div class="quick-add">
-    <button class="primary" id="openSheet">＋ Добавить еду</button>
-    <button id="quickScan">Сканер</button>
+  <div class="meal-title">
+    <h2>Приёмы пищи</h2>
+    <button id="quickScan"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10m4-10v10m5-10v10"/></svg>Сканер</button>
   </div>
   <div id="meals"></div>
   <div class="card">
-
+    <details id="shares"><summary>Доли калорий</summary><div class="donut" id="donut"></div></details>
     <div class="grid g3">
-      <div>
-        <label for="waterVal">Вода</label>
-        <div class="water">
-          <strong id="waterVal" aria-live="polite">0</strong>
-          <button class="sm" data-water="200">+200</button><button class="sm" data-water="300">+300</button><button class="sm" data-water="500">+500</button>
-          <button class="sm" data-water="-200" aria-label="Убавить 200 мл">−200</button>
-        </div>
-        <div class="bar"><i id="waterBar" style="background:var(--water);width:0"></i></div>
-        <div class="hint" id="waterHint"></div>
-      </div>
       <details><summary>Вес и заметка за день</summary><div><label for="weight">Вес тела, кг</label><input id="weight" type="text" min="20" max="500" step="0.1" inputmode="decimal" placeholder="например 72,5"></div>
       <div><label for="note">Заметка (самочувствие и др.)</label><textarea id="note" rows="2" maxlength="300" placeholder="Необязательно"></textarea></div></details>
     </div>
@@ -293,9 +246,12 @@ button,.icon{min-width:44px}
 </section>
 
 <!-- ПРОДУКТЫ -->
-<section id="tab-products" role="tabpanel" aria-labelledby="tb-products" hidden>
+<section id="tab-products" aria-labelledby="tb-products" hidden>
   <div class="card">
-    <h2>Загрузка продуктов из CSV</h2>
+    <h2>База продуктов (<span id="prodCount">0</span>)</h2>
+    <label for="prodSearch" class="sr">Поиск по названию</label>
+    <input id="prodSearch" placeholder="Поиск по названию">
+    <details class="import"><summary>Импорт продуктов</summary>
     <p class="hint">Значения на 100 г. Разделитель «;», запятая или табуляция. Перед загрузкой вы увидите предпросмотр и сможете выбрать столбцы.</p>
     <div class="row">
       <label class="btn" for="csvFile" style="margin:0;color:var(--text)">📂 Выбрать CSV</label>
@@ -304,7 +260,7 @@ button,.icon{min-width:44px}
       <button id="addBuiltin">Добавить встроенные продукты</button>
     </div>
     <div id="csvPanel" hidden></div>
-    <div class="msg" id="csvMsg" role="status"></div>
+    <div class="msg" id="csvMsg" role="status"></div></details>
   </div>
 
   <div class="card">
@@ -327,9 +283,6 @@ button,.icon{min-width:44px}
   </div>
 
   <div class="card">
-    <h2>База продуктов (<span id="prodCount">0</span>)</h2>
-    <label for="prodSearch" class="sr">Поиск по названию</label>
-    <input id="prodSearch" placeholder="🔍 Поиск по названию">
     <div class="tablewrap"><table>
       <thead><tr><th>Название</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th><th>Единицы</th><th></th></tr></thead>
       <tbody id="prodBody"></tbody></table></div>
@@ -337,7 +290,7 @@ button,.icon{min-width:44px}
 </section>
 
 <!-- СТАТИСТИКА -->
-<section id="tab-stats" role="tabpanel" aria-labelledby="tb-stats" hidden>
+<section id="tab-stats" aria-labelledby="tb-stats" hidden>
   <div class="card">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">Статистика</h2>
@@ -350,7 +303,7 @@ button,.icon{min-width:44px}
 </section>
 
 <!-- НОРМЫ -->
-<section id="tab-norms" role="tabpanel" aria-labelledby="tb-norms" hidden>
+<section id="tab-norms" aria-labelledby="tb-norms" hidden>
   <div class="card">
     <h2>Суточные нормы</h2>
     <form id="normForm" class="grid g4" autocomplete="off">
@@ -382,7 +335,7 @@ button,.icon{min-width:44px}
 </section>
 
 <!-- СЕМЬЯ -->
-<section id="tab-family" role="tabpanel" aria-labelledby="tb-family" hidden>
+<section id="tab-family" aria-labelledby="tb-family" hidden>
   <div class="card">
     <h2>Семья</h2>
     <p id="familyStatus" class="hint" role="status">Войдите под своим аккаунтом.</p>
@@ -403,7 +356,7 @@ button,.icon{min-width:44px}
 </section>
 
 <!-- ДАННЫЕ -->
-<section id="tab-data" role="tabpanel" aria-labelledby="tb-data" hidden>
+<section id="tab-data" aria-labelledby="tb-data" hidden>
   <div class="card">
     <h2>Резервная копия</h2>
     <p class="hint">Копия содержит ваш дневник, настройки и доступные продукты. Копия (.json) нужна для переноса на другое устройство и на случай очистки браузера.</p>
@@ -466,7 +419,7 @@ button,.icon{min-width:44px}
         <button type="button">200 г</button><button type="button">250 г</button>
       </div>
       <output id="portion"></output>
-      <details id="editMacros" open><summary>КБЖУ на 100 г</summary>
+      <details id="editMacros"><summary>КБЖУ на 100 г</summary>
       <div class="macro">
         <div><label for="fK">Ккал / 100 г</label><input id="fK" type="text" min="0" step="any" inputmode="decimal" required>
           <label class="chk" for="fAuto"><input type="checkbox" id="fAuto" checked> считать по Б/Ж/У</label></div>
@@ -584,7 +537,7 @@ const getAccountSnapshot = () => family
   : structuredCloneSafe(data);
 function defaults(){
   return{v:2,norms:{k:2000,p:100,f:70,c:250,w:2000},products:structuredCloneSafe(BUILTIN),entries:[],days:{},templates:[],
-    settings:{theme:'dark',big:false},meta:{lastBackup:null,snooze:null}};
+    settings:{theme:'light',big:false},meta:{lastBackup:null,snooze:null}};
 }
 function structuredCloneSafe(x){return JSON.parse(JSON.stringify(x))}
 function normalize(d){
@@ -694,6 +647,7 @@ function followToday(){
   const wasToday=curDate===lastToday;
   lastToday=now;
   if(wasToday)setDate(now);
+  else renderWeek();
 }
 window.addEventListener('focus',followToday);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)followToday()});
@@ -711,12 +665,31 @@ function setDay(d,patch){
 /* ---------- Дневник ---------- */
 function renderSummary(){
   const t=totals(dayEntries(curDate));
-  const rows=[['Калории','k','ккал','var(--kcal)'],['Белки','p','г','var(--prot)'],['Жиры','f','г','var(--fat)'],['Углеводы','c','г','var(--carb)']];
-  $('summary').innerHTML=rows.map(([n,key,u,col])=>{
-    const norm=data.norms[key],v=t[key],pct=norm>0?Math.min(100,v/norm*100):0,left=norm-v,over=norm>0&&left<0;
-    return `<div class="stat"><div class="name">${n}</div><div class="val ${over?'over':''}">${fmt(v)} <small style="font-size:.6em;color:var(--muted)">/ ${fmt(norm)} ${u}</small></div>
-    <div class="bar" role="progressbar" aria-label="${n}" aria-valuemin="0" aria-valuemax="${norm}" aria-valuenow="${r1(v)}"><i style="width:${pct}%;background:${over?'var(--danger)':col}"></i></div>
-    <div class="sub ${over?'over':''}">${over?'превышение '+fmt(-left):'осталось '+fmt(left)} ${u}</div></div>`}).join('');
+  const goal=data.norms.k;
+  const left=r1(goal-t.k);
+  const fraction=(value,target)=>target>0?Math.min(100,value/target*100):0;
+  const macros=[['Белки','p','prot'],['Жиры','f','fat'],['Углеводы','c','carb']];
+  const macroCards=macros.map(([label,key,color])=>{
+    const limit=data.norms[key];
+    const over=limit>0 && r1(t[key])>limit;
+    return `<div class="nutrient">${label}
+      <div><b class="${over?'over':''}">${fmt(t[key])}</b> / ${fmt(limit)} г</div>
+      <div class="bar"><i style="width:${fraction(t[key],limit)}%;background:var(--${over?'danger':color})"></i></div>
+    </div>`;
+  }).join('');
+  $('summary').innerHTML=`
+    <div class="energy">
+      <div class="ring ${goal>0 && left<0?'over':''}">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="72" stroke="#494568"/>
+          <circle cx="80" cy="80" r="72" pathLength="100" stroke="currentColor"
+            stroke-dasharray="${fraction(t.k,goal)} 100" transform="rotate(-90 80 80)"/>
+        </svg>
+        <div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><strong class="${fmt(Math.abs(left)).length>5?'long':''}">${fmt(Math.abs(left))}</strong>${goal<=0?'ккал съедено':left<0?'ккал сверх нормы':'ккал осталось'}</div>
+      </div>
+      <div class="consumed">Съедено<strong class="${fmt(t.k).length>5?'long':''}">${fmt(t.k)}</strong>из ${fmt(goal)} ккал</div>
+    </div>
+    <div class="nutrients">${macroCards}</div>`;
   // доли калорий
   const kp=t.p*4,kf=t.f*9,kc=t.c*4,sum=kp+kf+kc;
   const parts=[['Белки',kp,'var(--prot)'],['Жиры',kf,'var(--fat)'],['Углеводы',kc,'var(--carb)']];
@@ -729,15 +702,17 @@ function renderSummary(){
 function renderDayCard(){
   const info=dayInfo(curDate),w=info.water||0,norm=data.norms.w;
   $('waterVal').textContent=w+' мл';
+  $('waterTarget').textContent=norm>0?' из '+norm+' мл':'';
   $('waterBar').style.width=(norm>0?Math.min(100,w/norm*100):0)+'%';
   $('waterHint').textContent=norm>0?(w>=norm?'Норма воды выполнена':`До нормы ${norm-w} мл`):'';
   const wf=$('weight'),nf=$('note');
   if(document.activeElement!==wf)wf.value=info.weight!==undefined?String(info.weight).replace('.',','):'';
   if(document.activeElement!==nf)nf.value=info.note||'';
 }
+const expandedMeals=new Set();
 function renderMeals(){
   const list=dayEntries(curDate);
-  $('meals').innerHTML=MEALS.map(([id,name,ico])=>{
+  $('meals').innerHTML=MEALS.map(([id,name])=>{
     const es=list.filter(e=>e.meal===id),t=totals(es);
     const body=es.length?`<div class="tablewrap"><table><thead><tr><th>Продукт</th><th>Граммы</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th><th><span class="sr">Действия</span></th></tr></thead><tbody>`+
       es.map(e=>{const x=calc(e);return `<tr><td>${esc(e.name)}</td>
@@ -747,9 +722,28 @@ function renderMeals(){
       <button class="icon danger" data-del="${esc(e.id)}" aria-label="Удалить: ${esc(e.name)}" title="Удалить">✕</button></td></tr>`}).join('')+`</tbody></table></div>`
       :'<div class="empty"></div>';
     const tplOpts=data.templates.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
-    return `<div class="card"><h3 class="meal-h"><span>${name}</span><button class="add-meal" data-add="${id}" aria-label="Добавить в ${name}">＋</button><small>${fmt(t.k)} ккал · Б ${fmt(t.p)} · Ж ${fmt(t.f)} · У ${fmt(t.c)}</small></h3>${body}
-    <details class="meal-more"><summary>Вчера и шаблоны</summary><div class="meal-tools"><button class="sm" data-copy="${id}">↩ Как вчера</button>${es.length?`<button class="sm" data-savetpl="${id}">💾 В шаблон</button>`:''}
-    ${data.templates.length?`<select data-instpl="${id}" aria-label="Вставить шаблон в ${name}"><option value="">＋ Вставить шаблон…</option>${tplOpts}</select>`:''}</div></details></div>`}).join('');
+    const description=es.map(entry=>entry.name).join(', ');
+    const expanded=expandedMeals.has(id);
+    return `<div class="meal">
+      <div class="meal-line">
+        <button class="meal-info" data-expand="${id}" aria-expanded="${expanded}" aria-controls="items-${id}">
+          <img width="42" src="icons/${id}.png" alt="">
+          <span><b>${name}</b><small>${esc(description)}</small></span>
+          ${es.length?`<span class="meal-energy"><b>${fmt(t.k)}</b> ккал</span>`:''}
+        </button>
+        <button class="add-meal" data-add="${id}" aria-label="Добавить в ${name}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></svg></button>
+      </div>
+      <div id="items-${id}" class="meal-items" ${expanded?'':'hidden'}>
+        ${es.length?`<div class="hint">Б ${fmt(t.p)} · Ж ${fmt(t.f)} · У ${fmt(t.c)}</div>`:''}
+        ${body}
+        <div class="meal-tools">
+          <button class="sm" data-copy="${id}">Как вчера</button>
+          ${es.length?`<button class="sm" data-savetpl="${id}">В шаблон</button>`:''}
+          ${data.templates.length?`<select data-instpl="${id}" aria-label="Вставить шаблон в ${name}"><option value="">Вставить шаблон…</option>${tplOpts}</select>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 function renderChips(){
   const since=shift(todayIso(),-60),cnt={};
@@ -757,7 +751,7 @@ function renderChips(){
   const names=new Map();
   for(const p of data.products)if(p.fav)names.set(p.name,1);
   Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).forEach(([n])=>{if(names.size<12&&!names.has(n))names.set(n,1)});
-  $('chips').innerHTML=[...names.keys()].filter(n=>findProd(n)).map(n=>`<button type="button" data-chip="${esc(n)}">${findProd(n).fav?'★ ':''}${esc(n)}</button>`).join('')||'<span class="hint">Здесь появятся избранные (★) и часто используемые продукты.</span>';
+  $('chips').innerHTML=[...names.keys()].filter(n=>findProd(n)).map(n=>`<button type="button" data-chip="${esc(n)}">${findProd(n).fav?'★ ':''}${esc(n)}</button>`).join('');
 }
 let addState={prod:null,barcode:null};
 let lookupVersion=0;
@@ -789,6 +783,7 @@ function openAdd(meal){
   $('toast').style.display='none';
   $('addSheet').append($('toast'));
   $('addSheet').showModal();
+  $('addSheet').scrollTop=0;
   updatePortion();
 }
 $('openSheet').onclick=()=>openAdd();
@@ -841,6 +836,7 @@ $('fName').addEventListener('input',()=>{
   const p=findProd($('fName').value);
   if(p&&!(addState.prod&&addState.prod.name===p.name)){pickProduct(p,$('fAmount').value)}
   else if(!p&&addState.prod){resetNutrition();addState.barcode=null;bcMsg('');$('bcInput').value=''}
+  if(!p && $('fName').value.trim())$('editMacros').open=true;
   lookupVersion++;
   showSugg();
 });
@@ -885,13 +881,23 @@ $('addForm').addEventListener('submit',ev=>{
   if(!known){data.products.push({name,k,p,f,c,units:[],fav:false,recipe:false,barcode:bcode})}
   else if(bcode&&!known.barcode)known.barcode=bcode;
   data.entries.push({id:uid(),date:curDate,meal:$('fMeal').value,name,g,k,p,f,c});
+  if($('tab-diary').hidden)showTab('diary');
   save();renderAll();
   $('fName').value='';['fK','fP','fF','fC'].forEach(i=>$(i).value='');$('fAuto').checked=true;$('fAmount').value=100;fillUnits(null);addState.prod=null;addState.barcode=null;$('bcInput').value='';$('bcMsg').textContent='';
   $('addHint').textContent='Продукт из базы подставит значения сам. Новый продукт сохранится в базу.';
-  $('editMacros').open=true;lookupVersion++;$('addSheet').close();toast('Добавлено: '+name);
+  $('editMacros').open=false;lookupVersion++;$('addSheet').close();toast('Добавлено: '+name);
 });
 $('meals').addEventListener('click',e=>{
   let b;
+  if((b=e.target.closest('[data-expand]'))){
+    const id=b.dataset.expand;
+    const items=$('items-'+id);
+    items.hidden=!items.hidden;
+    b.setAttribute('aria-expanded',String(!items.hidden));
+    if(items.hidden)expandedMeals.delete(id);
+    else expandedMeals.add(id);
+    return;
+  }
   if((b=e.target.closest('[data-add]'))){openAdd(b.dataset.add);return}
   if((b=e.target.closest('[data-del]'))){const en=data.entries.find(x=>x.id===b.dataset.del);if(en)undoable('Запись удалена: '+en.name,()=>{data.entries=data.entries.filter(x=>x.id!==en.id)});return}
   if((b=e.target.closest('[data-edit]'))){openEdit(b.dataset.edit);return}
@@ -919,6 +925,11 @@ $('meals').addEventListener('change',e=>{
     if(t)undoable(`Вставлен шаблон «${t.name}»`,()=>{for(const it of t.items)data.entries.push({id:uid(),date:curDate,meal,name:it.name,g:it.g,k:it.k,p:it.p,f:it.f,c:it.c})})}
 });
 /* вода / вес / заметка */
+$('waterToggle').onclick=()=>{
+  const options=$('waterOptions');
+  options.hidden=!options.hidden;
+  $('waterToggle').setAttribute('aria-expanded',String(!options.hidden));
+};
 document.querySelectorAll('[data-water]').forEach(b=>b.addEventListener('click',()=>{
   const w=Math.max(0,(dayInfo(curDate).water||0)+Number(b.dataset.water));setDay(curDate,{water:w});renderDayCard();
 }));
@@ -1287,35 +1298,71 @@ $('btnExport').addEventListener('click',async()=>{
 function applySettings(){
   document.documentElement.dataset.theme=data.settings.theme==='light'?'light':'dark';
   document.documentElement.dataset.big=String(!!data.settings.big);
+  const light=document.documentElement.dataset.theme==='light';
+  $('themeToggle').querySelector('span').textContent=light?'Включить тёмную тему':'Включить светлую тему';
+  document.querySelector('meta[name=theme-color]').content=light?'#f4f4fa':'#141423';
   $('theme').value=data.settings.theme==='light'?'light':'dark';$('bigFont').checked=!!data.settings.big;
 }
 $('theme').addEventListener('change',()=>{data.settings.theme=$('theme').value;applySettings();save();renderStats()});
 $('bigFont').addEventListener('change',()=>{data.settings.big=$('bigFont').checked;applySettings();save()});
 
 /* ---------- общее ---------- */
-function setDate(d){curDate=d;$('date').value=d;renderDiary();renderFamily()}
+function renderWeek(){
+  const date=new Date(curDate+'T12:00:00');
+  const monday=shift(curDate,-((date.getDay()+6)%7));
+  const today=todayIso();
+  const isToday=curDate===today;
+  const options={day:'numeric',month:'long'};
+  if(date.getFullYear()!==new Date().getFullYear())options.year='numeric';
+  $('dateText').textContent=(isToday?'Сегодня, ':'')+date.toLocaleDateString('ru-RU',options);
+  $('today').hidden=isToday;
+  $('week').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((name,index)=>{
+    const day=shift(monday,index);
+    const label=new Date(day+'T12:00:00').toLocaleDateString('ru-RU',{dateStyle:'full'});
+    return `<button data-date="${day}" aria-pressed="${day===curDate}" aria-label="${label}"
+      ${day===today?'aria-current="date"':''}>${name}<b>${Number(day.slice(-2))}</b></button>`;
+  }).join('');
+}
+function setDate(d){
+  if(curDate!==d)expandedMeals.clear();
+  curDate=d;
+  $('date').value=d;
+  renderWeek();
+  renderDiary();
+  renderFamily();
+}
+$('week').onclick=event=>{
+  const button=event.target.closest('[data-date]');
+  if(!button)return;
+  setDate(button.dataset.date);
+  $('week').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
 $('date').addEventListener('change',e=>{if(validDate(e.target.value))setDate(e.target.value);else e.target.value=curDate});
-$('prevDay').addEventListener('click',()=>setDate(shift(curDate,-1)));
-$('nextDay').addEventListener('click',()=>setDate(shift(curDate,1)));
-$('today').addEventListener('click',()=>setDate(todayIso()));
-const tabs=Array.from(document.querySelectorAll('#tabs [role=tab]')).filter(b=>b.id!=='tb-family'||window.KbzhuFamily);
-function showTab(id,focus){
-  tabs.forEach(b=>{const a=b.dataset.tab===id;b.setAttribute('aria-selected',String(a));b.tabIndex=a?0:-1;if(a&&focus)b.focus()});
-  tabs.forEach(b=>{$('tab-'+b.dataset.tab).hidden=(b.dataset.tab!==id)});
+$('prevDay').onclick=()=>setDate(shift(curDate,-7));
+$('nextDay').onclick=()=>setDate(shift(curDate,7));
+$('today').onclick=()=>setDate(todayIso());
+$('profile').onclick=()=>$('profileMenu').showModal();
+$('themeToggle').onclick=()=>{
+  $('theme').value=$('theme').value==='light'?'dark':'light';
+  $('theme').dispatchEvent(new Event('change'));
+  $('profileMenu').close();
+};
+const tabs=Array.from(document.querySelectorAll('button[data-tab]'));
+function showTab(id){
+  $('profileMenu').close();
+  for(const button of tabs){
+    const active=button.dataset.tab===id;
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+    $('tab-'+button.dataset.tab).hidden=!active;
+  }
+  $('calendar').hidden=id!=='diary' && id!=='family';
   if(id==='stats')renderStats();
   if(id==='products')renderProducts();
   if(id==='family'){renderFamily();queueFamilySync();}
   window.scrollTo(0,0);
 }
-tabs.forEach((b,i)=>{
-  b.addEventListener('click',()=>showTab(b.dataset.tab));
-  b.addEventListener('keydown',e=>{
-    let n=-1;
-    if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
-    else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;
-    if(n>=0){e.preventDefault();showTab(tabs[n].dataset.tab,true)}
-  });
-});
+tabs.forEach(button=>button.onclick=()=>showTab(button.dataset.tab));
 function renderAll(){renderDiary();renderProducts();renderBackup();renderFamily();if(!$('tab-stats').hidden)renderStats()}
 
 /* ---------- Штрих-коды ---------- */
@@ -1431,6 +1478,7 @@ function renderFamily(){
   };
 }
 function refreshWorkspace(){
+  expandedMeals.clear();
   document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
   $('toast').style.display='none';
   $('addForm').reset();
@@ -1451,7 +1499,7 @@ function refreshWorkspace(){
   $('prodSearch').value='';
   for(const field of ['wAge','wH','wW','rGr','rIng'])$(field).value='';
   $('saveStatus').hidden=false;
-  $('editMacros').open=true;
+  $('editMacros').open=false;
   applySettings();fillNorms();renderAll();
 }
 async function claimDiaryLock(){
@@ -1493,7 +1541,7 @@ async function enterFamily(session){
   $('accountName').textContent=family.member.display_name;
   $('familyLogin').hidden=true;
   $('familyActions').hidden=false;
-  familyStatus(`Вы вошли как ${family.member.display_name}. Чтобы перенести записи, восстановите копию JSON во вкладке «Данные».`);
+  familyStatus(`Вы вошли как ${family.member.display_name}. Чтобы перенести записи, восстановите копию JSON в меню «Данные и настройки».`);
   queueFamilySync();
 }
 function queueFamilySync(){

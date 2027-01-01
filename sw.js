@@ -1,6 +1,6 @@
 /* Service worker КБЖУ: приложение работает без сети. Запросы к другим сайтам (Open Food Facts) не кэшируются. */
-const VERSION = 'kbzhu-v4';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+const VERSION = 'kbzhu-v5';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './diary.css', './icons/manrope.ttf', './icons/breakfast.png', './icons/lunch.png', './icons/dinner.png', './icons/snack.png', './icons/water.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

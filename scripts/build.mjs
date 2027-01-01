@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 
 await mkdir('dist', { recursive: true });
 await Promise.all(
-  ['manifest.webmanifest', 'icons'].map(
+  ['manifest.webmanifest', 'icons', 'diary.css'].map(
     path => cp(path, 'dist/' + path, { recursive: true })
   )
 );
